@@ -42,3 +42,8 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 [ -f /usr/share/fzf/key-bindings.bash ] && source /usr/share/fzf/key-bindings.bash
 [ -f /usr/share/fzf/completion.bash ] && source /usr/share/fzf/completion.bash
+
+# Tampilkan Fastfetch sekali saat buka terminal baru (kecuali di dalam subshell kecil)
+if command -v fastfetch >/dev/null 2>&1 && [[ -z "${NVIM:-}" ]]; then
+    fastfetch
+fi
