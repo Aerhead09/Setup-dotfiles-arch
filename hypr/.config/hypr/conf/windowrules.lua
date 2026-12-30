@@ -60,11 +60,12 @@ hl.window_rule({
     center = true,
 })
 
--- Zen Browser: isi halaman & video tetap 100% tajam (transparansi kaca dikontrol native oleh userChrome.css)
+-- Zen Browser: paksa compositor Hyprland selalu aktifkan blur di area kaca transparan
+-- (0.9999 menjaga halaman web & YouTube tetap 100% tajam tanpa memudar)
 hl.window_rule({
-    name    = "zen_opaque_content",
+    name    = "zen_frosted_blur",
     match   = { class = "^(zen|zen-browser|zen-alpha)$" },
-    opacity = "1.0 1.0",
+    opacity = "0.9999 0.9999",
 })
 
 -- --- Layer Blur ("Tinted Frosted Glass") ---

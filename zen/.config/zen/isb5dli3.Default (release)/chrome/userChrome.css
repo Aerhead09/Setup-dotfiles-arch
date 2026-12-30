@@ -1,16 +1,24 @@
 /* ============================================================================
- * Zen Browser — Tinted Frosted Glass UI (Auto-Matugen)
- * Sidebar & toolbar kaca transparan (blur dari Hyprland), isi web tetap 100% tajam
+ * Zen Browser — Tinted Frosted Glass UI (Auto-Matugen + Hyprland Dual-Kawase)
+ * Hanya 1 lapisan kaca (0.56) agar blur wallpaper terlihat jernih,
+ * isi situs web & video tetap 100% tajam!
  * ============================================================================ */
 
 @import url("matugen-colors.css");
 
-/* Biarkan permukaan luar & sidebar transparan agar Hyprland Dual-Kawase Blur tembus */
+/* Hapus seluruh backing solid / gradient bawaan Zen agar transparansi tembus murni */
 :root,
+html,
+body,
 #main-window,
-#zen-main-app-wrapper,
+#browser,
 #zen-appcontent-wrapper,
+#zen-tabbox-wrapper,
 #navigator-toolbox,
+#navigator-toolbox::before,
+#zen-main-app-wrapper::before,
+#titlebar,
+#TabsToolbar,
 #zen-sidebar-splitter,
 #zen-sidebar-top-buttons,
 #PersonalToolbar {
@@ -19,12 +27,19 @@
   background-image: none !important;
 }
 
-/* Lapisan kaca berwarna halus di seluruh frame Zen */
+/* Satu-satunya lapisan tinted frosted glass pada frame utama Zen */
 #zen-main-app-wrapper {
+  appearance: none !important;
+  background-image: none !important;
   background-color: var(--m-surface-glass) !important;
 }
 
-/* Border tipis & sudut rapi di sekitar viewport halaman web */
+/* Pemisah halus antara sidebar kaca dan viewport web */
+#navigator-toolbox {
+  border-right: 1px solid var(--m-outline-variant) !important;
+}
+
+/* Viewport web tetap rapi membulat */
 #tabbrowser-tabpanels,
 .browserSidebarContainer {
   border-radius: 10px !important;
@@ -42,7 +57,7 @@
 #urlbar[open="true"] #urlbar-background {
   background-color: var(--m-surface-glass-strong) !important;
   border-color: var(--m-primary) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
 #urlbar-input,
@@ -62,7 +77,7 @@
 .tabbrowser-tab[selected="true"] .tab-background {
   background-color: var(--m-surface-card-hover) !important;
   border: 1px solid var(--m-outline-variant) !important;
-  box-shadow: inset 2px 0 0 0 var(--m-primary) !important;
+  box-shadow: inset 3px 0 0 0 var(--m-primary) !important;
 }
 
 .tabbrowser-tab[selected="true"] .tab-label {
@@ -74,7 +89,7 @@
   color: var(--m-on-surface-variant) !important;
 }
 
-/* Popup menu & panel */
+/* Popup menu & dropdown */
 menupopup,
 panel {
   --panel-background: var(--m-surface-glass-strong) !important;

@@ -1,14 +1,16 @@
 /* ============================================================================
- * Zen Browser — New Tab & Blank Page Dark Frosted Fallback (Auto-Matugen)
- * Hanya berlaku untuk about:newtab / about:home / about:blank (web lain tidak disentuh)
+ * Zen Browser — New Tab & Blank Page Frosted Glass (Auto-Matugen)
+ * Hanya untuk about:newtab / about:home / about:blank (situs web tetap 100% solid)
  * ============================================================================ */
 
 @import url("matugen-colors.css");
 
 @-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
+  :root,
   html,
   body {
-    background-color: var(--m-surface-lowest) !important;
+    background-color: transparent !important;
+    background-image: none !important;
     color: var(--m-on-surface) !important;
   }
 }
