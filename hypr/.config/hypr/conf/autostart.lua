@@ -3,6 +3,9 @@
 -- =============================================================================
 
 hl.on("hyprland.start", function()
+    -- Sinkronkan env Wayland ke systemd/D-Bus (wajib untuk swaync, portal, OBS)
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+
     -- Lockscreen tunggal via greetd autologin
     hl.exec_cmd("hyprlock")
 
