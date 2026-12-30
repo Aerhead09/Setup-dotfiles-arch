@@ -1,0 +1,128 @@
+/* ============================================================================
+ * Waybar v2.0 — Floating Pill Islands ("Tinted Frosted Glass" + Auto-Matugen)
+ * ============================================================================ */
+
+@import url("file:///home/jean/.cache/matugen/colors.css");
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", monospace;
+    font-weight: bold;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @on_surface;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+tooltip {
+    background: @surface_glass_strong;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @on_surface;
+}
+
+/* --- Floating Islands (Tinted Frosted Glass) --- */
+#workspaces,
+#window,
+#clock,
+#battery,
+#cpu,
+#memory,
+#backlight,
+#network,
+#bluetooth,
+#pulseaudio,
+#tray,
+#custom-notification {
+    background-color: @surface_glass;
+    color: @on_surface;
+    border: 1px solid @outline_variant;
+    border-radius: 14px;
+    padding: 4px 13px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    margin-left: 4px;
+    margin-right: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#clock {
+    margin-left: 10px;
+    color: @primary;
+}
+
+#custom-notification {
+    margin-right: 10px;
+    color: @primary;
+}
+
+#window {
+    color: @on_surface_variant;
+}
+
+/* --- Workspaces --- */
+#workspaces {
+    padding: 4px 8px;
+}
+
+#workspaces button {
+    color: @on_surface_variant;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: transparent;
+}
+
+#workspaces button:hover {
+    color: @on_surface;
+    background: @surface_card_hover;
+}
+
+#workspaces button.active {
+    color: @primary;
+}
+
+#workspaces button.urgent {
+    color: @error;
+}
+
+/* --- Status Accents --- */
+#battery.charging,
+#battery.plugged {
+    color: @tertiary;
+}
+
+#battery.warning:not(.charging) {
+    color: @tertiary;
+}
+
+#battery.critical:not(.charging) {
+    color: @on_error;
+    background-color: @error;
+    animation: blink 0.6s linear infinite alternate;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: @on_surface_variant;
+}
+
+@keyframes blink {
+    to {
+        background-color: @surface_glass;
+        color: @error;
+    }
+}

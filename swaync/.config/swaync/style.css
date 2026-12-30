@@ -1,0 +1,144 @@
+/* ============================================================================
+ * SwayNC v2.0 — "Tinted Frosted Glass" (Auto-Matugen)
+ * ============================================================================ */
+
+@import url("file:///home/jean/.cache/matugen/colors.css");
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", monospace;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.control-center {
+    background: @surface_glass;
+    border: 1px solid @outline_variant;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    padding: 12px;
+}
+
+.widget-title {
+    color: @on_surface;
+    margin: 6px 8px;
+}
+
+.widget-title > button {
+    background: @surface_card;
+    color: @error;
+    border: 1px solid @outline_variant;
+    border-radius: 8px;
+    padding: 5px 12px;
+}
+
+.widget-title > button:hover {
+    background: @error;
+    color: @on_error;
+}
+
+.widget-dnd,
+.widget-mpris,
+.widget-volume {
+    background: @surface_card;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+    margin: 6px 8px;
+    padding: 10px;
+    color: @on_surface;
+}
+
+.widget-dnd > switch {
+    background: @surface_container_high;
+    border-radius: 12px;
+}
+
+.widget-dnd > switch:checked {
+    background: @primary;
+}
+
+.widget-mpris-title {
+    color: @primary;
+    font-size: 15px;
+}
+
+.widget-mpris-subtitle {
+    color: @on_surface_variant;
+    font-size: 12px;
+}
+
+.widget-mpris button {
+    color: @on_surface;
+    background: transparent;
+    border-radius: 50%;
+}
+
+.widget-mpris button:hover {
+    background: @surface_card_hover;
+}
+
+.widget-volume > label {
+    color: @primary;
+    margin-right: 8px;
+}
+
+scale trough {
+    min-height: 6px;
+    border-radius: 5px;
+    background-color: @surface_container_high;
+}
+
+scale highlight {
+    background-image: none;
+    background-color: @primary;
+    border-radius: 5px;
+}
+
+scale slider {
+    background-color: @on_surface;
+    min-height: 15px;
+    min-width: 15px;
+    border-radius: 50%;
+    box-shadow: none;
+    margin: -5px;
+}
+
+/* --- Popup & History Notifications --- */
+.notification {
+    background: @surface_glass_strong;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+    margin: 6px 4px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.notification-content {
+    color: @on_surface;
+}
+
+.summary {
+    color: @primary;
+    font-weight: 800;
+}
+
+.time {
+    color: @on_surface_variant;
+    font-size: 11px;
+}
+
+.body {
+    color: @on_surface;
+    font-weight: normal;
+}
+
+.notification-action {
+    background: @surface_card;
+    color: @primary;
+    border: 1px solid @outline_variant;
+    border-radius: 8px;
+}
+
+.notification-action:hover {
+    background: @primary;
+    color: @on_primary;
+}

@@ -1,0 +1,26 @@
+# ==============================================================================
+# Matugen v4.2 Config — "Tinted Frosted Glass" Auto-Theming
+# Output ditulis ke ~/.cache/matugen/ agar repo ~/dotfiles selalu bersih di Git
+# ==============================================================================
+
+[config]
+reload_apps = false
+
+[templates.hyprland]
+input_path = "~/.config/matugen/templates/hyprland-colors.conf"
+output_path = "~/.cache/matugen/hyprland-colors.conf"
+post_hook = "hyprctl reload >/dev/null 2>&1 || true"
+
+[templates.css]
+input_path = "~/.config/matugen/templates/colors.css"
+output_path = "~/.cache/matugen/colors.css"
+post_hook = "pkill -SIGUSR2 waybar 2>/dev/null || true; swaync-client -rs >/dev/null 2>&1 || true"
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi-colors.rasi"
+output_path = "~/.cache/matugen/rofi-colors.rasi"
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty-colors.conf"
+output_path = "~/.cache/matugen/kitty-colors.conf"
+post_hook = "pkill -SIGUSR1 kitty 2>/dev/null || true"
