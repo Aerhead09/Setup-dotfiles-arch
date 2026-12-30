@@ -14,19 +14,19 @@ case "${1:-area-clip}" in
         GEOM=$(slurp) || exit 0
         [[ -z "$GEOM" ]] && exit 0
         grim -g "$GEOM" - | wl-copy
-        notify-send "📸 Screenshot" "Area disalin ke clipboard."
+        notify-send "Screenshot" "Area disalin ke clipboard."
         ;;
     area-file)
         GEOM=$(slurp) || exit 0
         [[ -z "$GEOM" ]] && exit 0
         FILE="$OUT_DIR/${STAMP}_area.png"
         grim -g "$GEOM" "$FILE"
-        notify-send "📸 Screenshot Disimpan" "$FILE" -i "$FILE"
+        notify-send "Screenshot Saved" "$FILE" -i "$FILE"
         ;;
     full-file)
         FILE="$OUT_DIR/${STAMP}_full.png"
         grim "$FILE"
-        notify-send "📸 Full Screenshot Disimpan" "$FILE" -i "$FILE"
+        notify-send "Screenshot Saved" "$FILE" -i "$FILE"
         ;;
     area-satty)
         GEOM=$(slurp) || exit 0

@@ -1,5 +1,5 @@
 /* ============================================================================
- * Waybar v2.0 — Floating Pill Islands ("Tinted Frosted Glass" + Auto-Matugen)
+ * Waybar v2.0 — Clean 3-Capsule Bar ("Tinted Frosted Glass" + Auto-Matugen)
  * ============================================================================ */
 
 @import url("file:///home/jean/.cache/matugen/colors.css");
@@ -7,22 +7,15 @@
 * {
     border: none;
     border-radius: 0;
-    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", monospace;
-    font-weight: bold;
-    font-size: 13px;
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-weight: 600;
+    font-size: 12.5px;
     min-height: 0;
 }
 
 window#waybar {
     background: transparent;
     color: @on_surface;
-}
-
-window#waybar.empty #window {
-    background-color: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
 }
 
 tooltip {
@@ -33,73 +26,96 @@ tooltip {
 
 tooltip label {
     color: @on_surface;
+    padding: 4px;
 }
 
-/* --- Floating Islands (Tinted Frosted Glass) --- */
+/* --- 3 Kapsul Utama (Kiri / Tengah / Kanan) --- */
+.modules-left,
+.modules-center,
+.modules-right {
+    background-color: @surface_glass;
+    border: 1px solid @outline_variant;
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-top: 8px;
+    margin-bottom: 2px;
+}
+
+.modules-left {
+    margin-left: 12px;
+}
+
+.modules-right {
+    margin-right: 12px;
+}
+
+/* --- Modul di Dalam Kapsul (Transparan & Rapi) --- */
 #workspaces,
-#window,
 #clock,
-#battery,
 #cpu,
 #memory,
-#backlight,
+#tray,
 #network,
 #bluetooth,
 #pulseaudio,
-#tray,
+#backlight,
+#battery,
 #custom-notification {
-    background-color: @surface_glass;
+    background: transparent;
     color: @on_surface;
-    border: 1px solid @outline_variant;
-    border-radius: 14px;
-    padding: 4px 13px;
-    margin-top: 8px;
-    margin-bottom: 2px;
-    margin-left: 4px;
-    margin-right: 4px;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    padding: 2px 8px;
+    margin: 0;
 }
 
 #clock {
-    margin-left: 10px;
-    color: @primary;
+    color: @on_surface;
+    letter-spacing: 0.3px;
+    padding: 2px 12px;
 }
 
-#custom-notification {
-    margin-right: 10px;
-    color: @primary;
-}
-
-#window {
+#cpu,
+#memory {
     color: @on_surface_variant;
 }
 
-/* --- Workspaces --- */
+/* --- Workspaces Pill --- */
 #workspaces {
-    padding: 4px 8px;
+    padding: 2px 4px;
+    margin-right: 4px;
 }
 
 #workspaces button {
     color: @on_surface_variant;
-    padding: 0 6px;
-    border-radius: 10px;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border-radius: 999px;
     background: transparent;
+    transition: all 0.2s ease;
 }
 
 #workspaces button:hover {
     color: @on_surface;
-    background: @surface_card_hover;
+    background-color: @surface_card_hover;
 }
 
 #workspaces button.active {
-    color: @primary;
+    background-color: @primary;
+    color: @on_primary;
+    padding: 1px 12px;
+    font-weight: 800;
 }
 
 #workspaces button.urgent {
-    color: @error;
+    background-color: @error;
+    color: @on_error;
 }
 
 /* --- Status Accents --- */
+#custom-notification {
+    color: @primary;
+    padding-left: 6px;
+}
+
 #battery.charging,
 #battery.plugged {
     color: @tertiary;
@@ -110,19 +126,12 @@ tooltip label {
 }
 
 #battery.critical:not(.charging) {
-    color: @on_error;
-    background-color: @error;
-    animation: blink 0.6s linear infinite alternate;
+    color: @error;
+    font-weight: 800;
 }
 
 #pulseaudio.muted,
-#network.disconnected {
+#network.disconnected,
+#bluetooth.disabled {
     color: @on_surface_variant;
-}
-
-@keyframes blink {
-    to {
-        background-color: @surface_glass;
-        color: @error;
-    }
 }

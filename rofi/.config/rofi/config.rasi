@@ -1,5 +1,5 @@
 /* ============================================================================
- * Rofi v2.0 — "Tinted Frosted Glass" (Auto-Matugen)
+ * Rofi v2.0 — Clean Minimalist "Tinted Frosted Glass" (Auto-Matugen)
  * ============================================================================ */
 
 @import "~/.cache/matugen/rofi-colors.rasi"
@@ -7,11 +7,11 @@
 configuration {
     modi: "drun,run,window";
     show-icons: true;
-    display-drun: "☕ Apps";
-    display-run: "🏃 Run";
-    display-window: "🪟 Window";
+    display-drun: " Apps";
+    display-run: " Run";
+    display-window: " Win";
     drun-display-format: "{icon} {name}";
-    font: "JetBrainsMono Nerd Font 12";
+    font: "JetBrainsMono Nerd Font 11.5";
 }
 
 * {
@@ -24,12 +24,12 @@ configuration {
 }
 
 window {
-    width: 38%;
+    width: 36%;
     background-color: @bg;
     border: 1px;
     border-color: @border-col;
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 16px;
+    padding: 16px;
 }
 
 inputbar {
@@ -38,15 +38,15 @@ inputbar {
     border: 1px;
     border-color: @border-col;
     border-radius: 10px;
-    padding: 10px 12px;
-    margin: 0 0 14px 0;
+    padding: 10px 14px;
+    margin: 0 0 12px 0;
 }
 
 prompt {
     background-color: transparent;
     text-color: @accent;
-    padding: 0 10px 0 0;
-    font: "JetBrainsMono Nerd Font Bold 12";
+    padding: 0 12px 0 0;
+    font: "JetBrainsMono Nerd Font Bold 11.5";
 }
 
 entry {
@@ -65,8 +65,8 @@ listview {
 }
 
 element {
-    padding: 9px 12px;
-    border-radius: 9px;
+    padding: 8px 12px;
+    border-radius: 10px;
     background-color: transparent;
     text-color: @fg-muted;
 }
@@ -75,7 +75,7 @@ element selected {
     background-color: @bg-alt;
     border: 1px;
     border-color: @accent;
-    text-color: @accent;
+    text-color: @fg;
 }
 
 element urgent {
@@ -83,7 +83,7 @@ element urgent {
 }
 
 element-icon {
-    size: 24px;
+    size: 22px;
     margin: 0 10px 0 0;
     background-color: transparent;
 }

@@ -2,15 +2,14 @@
 -- Look, Feel, Animations, & Input — "Tinted Frosted Glass" (Auto-Matugen)
 -- =============================================================================
 
--- Muat palet warna terbaru dari Matugen (dofile agar selalu segar saat reload)
 local ok, c = pcall(dofile, os.getenv("HOME") .. "/.cache/matugen/hyprland-colors.lua")
 if not ok or type(c) ~= "table" then
     c = {
-        primary                = "rgba(ecc06cee)",
-        on_primary             = "rgba(412d00ff)",
-        tertiary               = "rgba(b2cfa7ee)",
-        outline_variant        = "rgba(4e463999)",
-        surface_container_high = "rgba(2e2921cc)",
+        primary                = "rgba(c0c7d5ee)",
+        on_primary             = "rgba(2a313cff)",
+        tertiary               = "rgba(c5c4d6ee)",
+        outline_variant        = "rgba(44474e99)",
+        surface_container_high = "rgba(282a2ecc)",
     }
 end
 
@@ -86,7 +85,6 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
-        -- Adaptive-Sync aktif otomatis saat aplikasi/game fullscreen
         vrr = 2,
     },
 

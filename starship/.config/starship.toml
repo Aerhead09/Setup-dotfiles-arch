@@ -1,15 +1,15 @@
-# ~/.config/starship.toml — Prompt v2.0
+# ~/.config/starship.toml — Clean Minimalist Nerd Font (Auto-adapts to Kitty/Matugen)
 
 scan_timeout = 1000
 add_newline = true
 
 [character]
-success_symbol = "[☕](bold yellow)"
-error_symbol = "[✗](bold red)"
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
 
 [directory]
-style = "bold bright-yellow"
-format = "[ $path ]($style)"
+style = "bold cyan"
+format = "[󰉋 $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
 
@@ -19,7 +19,7 @@ style = "bold purple"
 format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "bold purple"
+style = "bold yellow"
 format = "([$all_status$ahead_behind]($style) )"
 
 [c]
@@ -49,7 +49,7 @@ format = "[$symbol($version) ]($style)"
 
 [cmd_duration]
 min_time = 2000
-format = "took [$duration](bold dimmed) "
+format = "[󰔟 $duration](bold dimmed) "
 
 [username]
 show_always = false
