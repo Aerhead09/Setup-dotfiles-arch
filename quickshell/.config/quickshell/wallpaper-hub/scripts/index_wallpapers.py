@@ -24,9 +24,14 @@ ALL_EXTS = STATIC_EXTS | GIF_EXTS | VIDEO_EXTS
 
 SEARCH_ROOTS = [
     HOME / "Pictures" / "Wallpapers",
-    HOME / "Wallpapers",
+    HOME / "Pictures" / "Wallpaper",
+    HOME / "Pictures" / "wallpapers",
+    HOME / "Pictures" / "wallpaper",
     HOME / "Videos" / "Wallpapers",
-    HOME / "Pictures",
+    HOME / "Videos" / "Wallpaper",
+    HOME / "Videos" / "wallpapers",
+    HOME / "Videos" / "wallpaper",
+    HOME / "Wallpapers",
 ]
 
 EXCLUDE_DIR_NAMES = {"Screenshots", ".git", ".cache", "node_modules", "__pycache__"}

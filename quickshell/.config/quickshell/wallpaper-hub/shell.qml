@@ -178,6 +178,7 @@ ShellRoot {
         WlrLayershell.namespace: "quickshell-wallhub"
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        exclusionMode: ExclusionMode.Ignore
 
         Item {
             id: keyScope
@@ -340,7 +341,7 @@ ShellRoot {
                                         text: modelData.label
                                         color: active ? root.cOnPrimary : root.cOnSurface
                                         font.family: "JetBrainsMono Nerd Font"
-                                        font.pixelSize: 11.5
+                                        font.pixelSize: 12
                                         font.bold: active
                                     }
                                     MouseArea {
@@ -412,8 +413,8 @@ ShellRoot {
                             anchors.fill: parent
                             clip: true
                             model: root.filteredItems
-                            cellWidth: Math.floor(width / 4)
-                            cellHeight: Math.floor((cellWidth - 12) * 9 / 16) + 38
+                            cellWidth: Math.max(200, Math.floor(width / 4))
+                            cellHeight: Math.max(145, Math.floor((cellWidth - 12) * 9 / 16) + 38)
                             boundsBehavior: Flickable.StopAtBounds
                             cacheBuffer: 600
 
@@ -498,7 +499,7 @@ ShellRoot {
                                                            ? root.cOnTertiary
                                                            : (modelData.kind === "gif" ? root.cOnSecondary : root.cOnSurface)
                                                     font.family: "JetBrainsMono Nerd Font"
-                                                    font.pixelSize: 9.5
+                                                    font.pixelSize: 10
                                                     font.bold: true
                                                 }
                                             }
@@ -575,11 +576,13 @@ ShellRoot {
 
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                visible: !root.isLoading && root.selectedFilter === "video"
-                                text: "Taruh file .mp4 / .webm / .mkv ke ~/Pictures/Wallpapers atau ~/Videos/Wallpapers lalu klik 󰑐"
+                                visible: !root.isLoading && root.filteredItems.length === 0
+                                text: root.selectedFilter === "video"
+                                      ? "Taruh file .mp4 / .webm / .mkv ke ~/Pictures/Wallpapers atau ~/Videos/Wallpapers lalu klik 󰑐"
+                                      : "Taruh gambar/GIF/video wallpaper ke ~/Pictures/Wallpapers lalu klik 󰑐"
                                 color: root.cOnSurfaceVar
                                 font.family: "JetBrainsMono Nerd Font"
-                                font.pixelSize: 11.5
+                                font.pixelSize: 12
                             }
                         }
                     }
@@ -609,7 +612,7 @@ ShellRoot {
                                     text: "󰏘 Scheme"
                                     color: root.cOnSurfaceVar
                                     font.family: "JetBrainsMono Nerd Font"
-                                    font.pixelSize: 11.5
+                                    font.pixelSize: 12
                                     Layout.rightMargin: 4
                                 }
 
@@ -675,7 +678,7 @@ ShellRoot {
                                     text: "󰿣 Transition"
                                     color: root.cOnSurfaceVar
                                     font.family: "JetBrainsMono Nerd Font"
-                                    font.pixelSize: 11.5
+                                    font.pixelSize: 12
                                     Layout.rightMargin: 4
                                 }
 
@@ -775,7 +778,7 @@ ShellRoot {
                                     text: root.isApplying ? "󰔟 " + root.statusText : root.statusText + "  ·  Click: Apply  ·  Dbl-Click/Esc: Close"
                                     color: root.cOnSurfaceVar
                                     font.family: "JetBrainsMono Nerd Font"
-                                    font.pixelSize: 10.5
+                                    font.pixelSize: 11
                                 }
                             }
                         }

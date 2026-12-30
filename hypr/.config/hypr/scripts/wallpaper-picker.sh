@@ -9,12 +9,14 @@ if [[ -n "${WALLPAPER_DIR:-}" && -d "$WALLPAPER_DIR" ]]; then
     SEARCH_DIR="$WALLPAPER_DIR"
 elif [[ -d "$HOME/Pictures/Wallpapers" ]]; then
     SEARCH_DIR="$HOME/Pictures/Wallpapers"
+elif [[ -d "$HOME/Pictures/Wallpaper" ]]; then
+    SEARCH_DIR="$HOME/Pictures/Wallpaper"
+elif [[ -d "$HOME/Pictures/wallpaper" ]]; then
+    SEARCH_DIR="$HOME/Pictures/wallpaper"
 elif [[ -d "$HOME/Wallpapers" ]]; then
     SEARCH_DIR="$HOME/Wallpapers"
-elif [[ -d "$HOME/Pictures" ]]; then
-    SEARCH_DIR="$HOME/Pictures"
 else
-    notify-send -u critical "Wallpaper Picker" "Folder ~/Pictures atau ~/Wallpapers tidak ditemukan."
+    notify-send -u critical "Wallpaper Picker" "Folder ~/Pictures/Wallpapers tidak ditemukan."
     exit 1
 fi
 
