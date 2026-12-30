@@ -1,6 +1,6 @@
 # ==============================================================================
 # Matugen v4.2 Config — "Tinted Frosted Glass" Auto-Theming
-# Output ditulis ke ~/.cache/matugen/ agar repo ~/dotfiles selalu bersih di Git
+# Output ditulis ke ~/.cache/matugen/ (& Zen chrome) agar ~/dotfiles bersih di Git
 # ==============================================================================
 
 [config]
@@ -28,3 +28,7 @@ output_path = "~/.cache/matugen/rofi-colors.rasi"
 input_path = "~/.config/matugen/templates/kitty-colors.conf"
 output_path = "~/.cache/matugen/kitty-colors.conf"
 post_hook = "pkill -SIGUSR1 kitty 2>/dev/null || true"
+
+[templates.zen]
+input_path = "~/.config/matugen/templates/zen-colors.css"
+output_path = "~/.config/zen/isb5dli3.Default (release)/chrome/matugen-colors.css"

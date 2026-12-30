@@ -60,6 +60,13 @@ hl.window_rule({
     center = true,
 })
 
+-- Zen Browser: isi halaman & video tetap 100% tajam (transparansi kaca dikontrol native oleh userChrome.css)
+hl.window_rule({
+    name    = "zen_opaque_content",
+    match   = { class = "^(zen|zen-browser|zen-alpha)$" },
+    opacity = "1.0 1.0",
+})
+
 -- --- Layer Blur ("Tinted Frosted Glass") ---
 local blur_layers = {
     { "blur_waybar",       "^(waybar)$" },

@@ -1,0 +1,83 @@
+/* ============================================================================
+ * Zen Browser — Tinted Frosted Glass UI (Auto-Matugen)
+ * Sidebar & toolbar kaca transparan (blur dari Hyprland), isi web tetap 100% tajam
+ * ============================================================================ */
+
+@import url("matugen-colors.css");
+
+/* Biarkan permukaan luar & sidebar transparan agar Hyprland Dual-Kawase Blur tembus */
+:root,
+#main-window,
+#zen-main-app-wrapper,
+#zen-appcontent-wrapper,
+#navigator-toolbox,
+#zen-sidebar-splitter,
+#zen-sidebar-top-buttons,
+#PersonalToolbar {
+  appearance: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Lapisan kaca berwarna halus di seluruh frame Zen */
+#zen-main-app-wrapper {
+  background-color: var(--m-surface-glass) !important;
+}
+
+/* Border tipis & sudut rapi di sekitar viewport halaman web */
+#tabbrowser-tabpanels,
+.browserSidebarContainer {
+  border-radius: 10px !important;
+}
+
+/* URL Bar (Frosted Glass Card + Aksen Matugen saat fokus) */
+#urlbar-background {
+  background-color: var(--m-surface-card) !important;
+  border: 1px solid var(--m-outline-variant) !important;
+  border-radius: 10px !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+#urlbar[focused="true"] #urlbar-background,
+#urlbar[open="true"] #urlbar-background {
+  background-color: var(--m-surface-glass-strong) !important;
+  border-color: var(--m-primary) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+#urlbar-input,
+.urlbarView-title {
+  color: var(--m-on-surface) !important;
+}
+
+.urlbarView-url {
+  color: var(--m-primary) !important;
+}
+
+/* Tab aktif & hover mengikuti aksen Matugen */
+.tabbrowser-tab:hover .tab-background:not([selected="true"]) {
+  background-color: var(--m-surface-card-hover) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-background {
+  background-color: var(--m-surface-card-hover) !important;
+  border: 1px solid var(--m-outline-variant) !important;
+  box-shadow: inset 2px 0 0 0 var(--m-primary) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--m-on-surface) !important;
+  font-weight: 600 !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-label {
+  color: var(--m-on-surface-variant) !important;
+}
+
+/* Popup menu & panel */
+menupopup,
+panel {
+  --panel-background: var(--m-surface-glass-strong) !important;
+  --panel-border-color: var(--m-outline-variant) !important;
+  --panel-color: var(--m-on-surface) !important;
+}

@@ -1,0 +1,9 @@
+// =============================================================================
+// Zen Browser — Enable userChrome.css + Native Wayland Frosted Glass Transparency
+// (Tidak mengubah layout sidebar/tab pilihanmu)
+// =============================================================================
+
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+user_pref("widget.transparent-windows", true);
+user_pref("browser.tabs.allow_transparent_browser", true);
+user_pref("zen.theme.gradient.show-custom-colors", true);
