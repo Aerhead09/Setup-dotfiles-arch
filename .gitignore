@@ -1,4 +1,7 @@
 *.bak
 .DS_Store
 *~
+__pycache__/
+*.pyc
 matugen-colors.css
+fcitx5/.config/fcitx5/conf/cached_layouts
