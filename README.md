@@ -45,9 +45,11 @@ Modular Arch Linux dotfiles for **ASUS TUF Gaming F15 (FX506HEB)** managed with 
 ## Quick Deploy (GNU Stow)
 
 ```bash
-git clone git@github.com:Aerhead09/dotfiles-arch-v2.git ~/dotfiles
+git clone -b v2 git@github.com:Aerhead09/Setup-dotfiles-arch.git ~/dotfiles
 cd ~/dotfiles
 stow -t ~ bash btop fastfetch fcitx5 hypr kitty maintenance matugen quickshell rofi starship swaync waybar wlogout
 mkdir -p "$HOME/.config/zen/<your-profile>/chrome"
 # Optionally stow zen after matching your Zen profile folder name
 ```
+
+> **Note:** Previous v1 dotfiles (Manhattan Cafe theme) remain preserved on the original `main` branch.
