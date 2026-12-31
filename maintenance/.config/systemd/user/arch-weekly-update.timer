@@ -1,0 +1,10 @@
+[Unit]
+Description=Notify every Sunday for Arch Linux update (sudo pacman -Syu) and clean AUR compile leftovers
+
+[Timer]
+OnCalendar=Sun *-*-* 10:00:00
+Persistent=true
+RandomizedDelaySec=2m
+
+[Install]
+WantedBy=timers.target

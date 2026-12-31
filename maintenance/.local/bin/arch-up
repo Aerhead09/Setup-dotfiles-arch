@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ==============================================================================
+# arch-up — Update Mingguan Arch + Bersih-Bersih Cache Aman (Latest + 1 Rollback)
+# Dijalankan manual oleh Jean di terminal saat notifikasi hari Minggu muncul.
+# ==============================================================================
+
+echo "============================================================"
+echo "  Arch Linux Weekly Maintenance (TUF FX506HEB)"
+echo "============================================================"
+
+echo ""
+echo "[1/5] Update paket resmi (sudo pacman -Syu)..."
+sudo pacman -Syu
+
+if command -v paru >/dev/null 2>&1; then
+    echo ""
+    echo "[2/5] Cek & update paket AUR (paru -Sua)..."
+    paru -Sua || true
+fi
+
+echo ""
+echo "[3/5] Bersihkan cache pacman (sisakan latest + 1 versi sebelum latest)..."
+if command -v paccache >/dev/null 2>&1; then
+    sudo paccache -rk2
+    sudo paccache -ruk0
+else
+    echo "  ! paccache belum terpasang. Pasang dulu: sudo pacman -S --needed pacman-contrib"
+fi
+
+echo ""
+echo "[4/5] Bersihkan bekas compile AUR (sisakan latest + 1 versi sebelum latest)..."
+if [[ -x "$HOME/.local/bin/clean-build-cache.py" ]]; then
+    python3 "$HOME/.local/bin/clean-build-cache.py"
+fi
+
+echo ""
+echo "[5/5] Cek paket yatim (orphan) — hanya info, tidak dihapus otomatis:"
+ORPHANS=$(pacman -Qdtq 2>/dev/null || true)
+if [[ -n "$ORPHANS" ]]; then
+    printf '%s\n' "$ORPHANS"
+    echo "  (Kalau yakin tidak dipakai, hapus manual dengan: sudo pacman -Rns \$(pacman -Qdtq))"
+else
+    echo "  Tidak ada paket yatim."
+fi
+
+echo ""
+echo "Sisa ukuran cache pacman: $(du -sh /var/cache/pacman/pkg 2>/dev/null | awk '{print $1}')"
+notify-send -a "Arch Weekly Maintenance" "Update & Maintenance Selesai" "Sistem mutakhir & cache dibersihkan (menyisakan 1 versi cadangan)." 2>/dev/null || true

@@ -11,7 +11,7 @@ CHOICE=$(printf '%s\n' \
     "󰏘  Artist Mode        (WS 4: Neutral #7f848e + Statis)" \
     "󰓓  Gaming / Perf      (WS 5: Stop Video Wall + Perf Fan)" \
     "󰌪  Chill / Quiet      (Stop Video Wall + Quiet Fan)" \
-    | rofi -dmenu -i -p "󱓞 Work Mode")
+    | rofi -dmenu -i -p "󱓞 Work Mode" -theme ~/.config/rofi/list.rasi)
 
 [[ -z "${CHOICE:-}" ]] && exit 0
 

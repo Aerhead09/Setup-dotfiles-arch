@@ -5,6 +5,12 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+# Tambahkan ~/.local/bin ke PATH (untuk skrip seperti arch-up)
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 # History rapi
 HISTSIZE=10000
 HISTFILESIZE=20000

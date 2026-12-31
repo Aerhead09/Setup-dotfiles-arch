@@ -1,0 +1,7 @@
+[Unit]
+Description=Arch Linux Weekly Update Reminder & AUR Build Cache Cleaner
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/arch-weekly-remind.sh

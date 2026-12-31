@@ -30,7 +30,7 @@ SELECTED=$(
         -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o \
         -iname "*.webp" -o -iname "*.gif" -o \
         -iname "*.mp4" -o -iname "*.webm" -o -iname "*.mkv" \
-    \) -printf '%P\n' | sort | rofi -dmenu -i -p "󰸉 Wallpaper"
+    \) -printf '%P\n' | sort | rofi -dmenu -i -p "󰸉 Wallpaper" -theme ~/.config/rofi/list.rasi
 )
 
 [[ -z "${SELECTED:-}" ]] && exit 0

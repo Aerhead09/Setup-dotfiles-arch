@@ -1,0 +1,81 @@
+/* ============================================================================
+ * Rofi List Theme — Khusus dmenu teks (Clipboard History & Work Mode Picker)
+ * ============================================================================ */
+
+@import "~/.cache/matugen/rofi-colors.rasi"
+
+* {
+    background-color: transparent;
+    text-color: @fg;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    width: 560px;
+    location: center;
+    anchor: center;
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 10px;
+    padding: 9px 12px;
+}
+
+prompt {
+    text-color: @accent;
+    padding: 0 10px 0 0;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+entry {
+    text-color: @fg;
+    placeholder: "Filter...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    scrollbar: false;
+    fixed-height: false;
+    spacing: 4px;
+}
+
+element {
+    orientation: horizontal;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: 1px;
+    border-color: transparent;
+    text-color: @fg-muted;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    border-color: @accent;
+    text-color: @fg;
+}
+
+element-text {
+    text-color: inherit;
+    vertical-align: 0.5;
+}
