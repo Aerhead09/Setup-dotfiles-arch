@@ -13,7 +13,8 @@
         "memory"
     ],
     "modules-center": [
-        "clock"
+        "clock",
+        "custom/todo"
     ],
     "modules-right": [
         "tray",
@@ -41,7 +42,8 @@
     "clock": {
         "timezone": "Asia/Jakarta",
         "format": "󰥔 {:%H:%M  ·  %a, %d %b}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>\n\nKlik untuk buka To-Do & Kalender",
+        "on-click": "~/.config/hypr/scripts/todo-hub.sh",
         "calendar": {
             "mode": "month",
             "mode-mon-col": 3,
@@ -158,6 +160,16 @@
         "exec": "swaync-client -swb",
         "on-click": "swaync-client -t -sw",
         "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/todo": {
+        "format": "{}",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 8,
+        "exec": "python3 ~/.config/quickshell/todo-hub/scripts/todo_cli.py waybar",
+        "on-click": "~/.config/hypr/scripts/todo-hub.sh",
         "escape": true
     }
 }

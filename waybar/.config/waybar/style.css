@@ -52,6 +52,7 @@ tooltip label {
 /* --- Modul di Dalam Kapsul (Transparan & Rapi) --- */
 #workspaces,
 #clock,
+#custom-todo,
 #cpu,
 #memory,
 #tray,
@@ -70,7 +71,29 @@ tooltip label {
 #clock {
     color: @on_surface;
     letter-spacing: 0.3px;
-    padding: 2px 12px;
+    padding: 2px 10px;
+}
+
+#custom-todo {
+    color: @on_surface_variant;
+    border-left: 1px solid @outline_variant;
+    padding: 2px 8px 2px 10px;
+    margin-left: 2px;
+}
+
+#custom-todo.due {
+    color: @primary;
+    font-weight: 800;
+}
+
+#custom-todo.overdue {
+    color: @error;
+    font-weight: 800;
+}
+
+#custom-todo.empty {
+    color: @on_surface_variant;
+    opacity: 0.75;
 }
 
 #cpu,

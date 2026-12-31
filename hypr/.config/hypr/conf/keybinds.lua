@@ -34,6 +34,8 @@ hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.group.prev())
 
 -- --- Wallpaper, Auto-Matugen, Mode Artist, & Utility v2.0 ---
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper-hub.sh"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/work-mode.sh"))
+hl.bind(mainMod .. " + T",         hl.dsp.exec_cmd("~/.config/hypr/scripts/todo-hub.sh"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("~/.config/hypr/scripts/artist-mode.sh"))
 hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-picker.sh"))

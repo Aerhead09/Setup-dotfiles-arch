@@ -76,6 +76,7 @@ local blur_layers = {
     { "blur_swaync_notif", "^(swaync-notification-window)$" },
     { "blur_wlogout",      "^(logout_dialog)$" },
     { "blur_wallhub",      "^(quickshell-wallhub)$" },
+    { "blur_todohub",      "^(quickshell-todohub)$" },
 }
 
 for _, item in ipairs(blur_layers) do
