@@ -30,7 +30,8 @@ if command -v paru >/dev/null 2>&1; then
     fi
 fi
 
-PKG_CACHE_SIZE=$(du -sh /var/cache/pacman/pkg 2>/dev/null | awk '{print $1}' || echo "?")
+PKG_CACHE_SIZE=$( (du -sh /var/cache/pacman/pkg 2>/dev/null || true) | awk 'NR==1{print $1}' )
+[[ -z "$PKG_CACHE_SIZE" ]] && PKG_CACHE_SIZE="?"
 
 TITLE="󰣇 Waktunya Update Mingguan Arch!"
 BODY="Update tersedia: ${OFFICIAL_COUNT} resmi · ${AUR_COUNT} AUR

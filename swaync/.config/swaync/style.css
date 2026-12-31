@@ -132,6 +132,11 @@ scale slider {
     background: transparent;
 }
 
+.notification-row:focus,
+.notification-row:hover {
+    background: transparent;
+}
+
 .notification-row .notification-background {
     padding: 4px 6px;
 }
